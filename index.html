@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>愚痴ダメ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>愚痴ダメアプリ</h1>
+
+  <!-- ユーザー登録フォーム -->
+  <div id="registerForm">
+    <h2>新規登録</h2>
+    <label for="registerUserId">ユーザーID:</label>
+    <input type="text" id="registerUserId" placeholder="ユーザーIDを入力">
+    <br>
+    <label for="registerPassword">パスワード:</label>
+    <input type="password" id="registerPassword" placeholder="パスワードを入力">
+    <br>
+    <button onclick="registerUser()">登録</button>
+  </div>
+
+  <!-- ログインフォーム -->
+  <div id="loginForm">
+    <h2>ログイン</h2>
+    <label for="loginUserId">ユーザーID:</label>
+    <input type="text" id="loginUserId" placeholder="ユーザーIDを入力">
+    <br>
+    <label for="loginPassword">パスワード:</label>
+    <input type="password" id="loginPassword" placeholder="パスワードを入力">
+    <br>
+    <button onclick="loginUser()">ログイン</button>
+  </div>
+
+  <!-- 投稿フォーム -->
+  <div id="postForm" style="display:none;">
+    <h2>愚痴を投稿</h2>
+    <label for="postContent">愚痴:</label>
+    <textarea id="postContent" placeholder="愚痴を入力"></textarea>
+    <br>
+    <button onclick="postGuts()">投稿</button>
+  </div>
+
+  <!-- 投稿一覧 -->
+  <div id="postsList" style="display:none;">
+    <h2>投稿一覧</h2>
+    <ul id="postList"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
