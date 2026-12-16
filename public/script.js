@@ -1,4 +1,5 @@
 let loggedInUserId = null; // ログインしたユーザーID
+let authToken = null; // ログイン時に発行されるトークン
 
 // ユーザー登録
 function registerUser() {
@@ -48,6 +49,7 @@ function loginUser() {
   .then(data => {
     if (data.message === "ログイン成功") {
       loggedInUserId = userId;
+      authToken = data.token;
       alert("ログイン成功！");
       document.getElementById("registerForm").style.display = "none";
       document.getElementById("loginForm").style.display = "none";
@@ -76,8 +78,9 @@ function postGuts() {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      "Authorization": `Bearer ${authToken}`,
     },
-    body: JSON.stringify({ userId: loggedInUserId, content }),
+    body: JSON.stringify({ content }),
   })
   .then(response => response.json())
   .then(data => {

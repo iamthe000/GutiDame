@@ -1,0 +1,3 @@
+# ユーザー情報（パスワードハッシュ含む）と投稿データはGit管理しない
+data.json
+node_modules/
